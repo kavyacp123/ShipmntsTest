@@ -20,4 +20,23 @@ public class GlobalHandler {
                 .status(HttpStatus.NOT_FOUND)
                 .body(ex.getMessage());
     }
+
+    @ExceptionHandler(EmailAlreadyExists.class)
+    public ResponseEntity<String> handleNotFound(
+            EmailAlreadyExists ex) {
+
+        return ResponseEntity
+                .status(HttpStatus.ALREADY_REPORTED)
+                .body(ex.getMessage());
+    }
+
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<String> handleNotFound(
+            Exception ex) {
+
+        return ResponseEntity
+                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(ex.getMessage());
+    }
 }
